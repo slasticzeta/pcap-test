@@ -86,22 +86,22 @@ int main(int argc, char* argv[]) {
 	const u_int8_t tcp_hdr_len = 20;
 
 	u_int16_t total_len = ntohs(*(u_int16_t*)(ip_hdr + 2));
-        u_int16_t payload_len = total_len - ip_hdr_len - tcp_hdr_len;
-        const u_char* payload = tcp_hdr + tcp_hdr_len;
+    u_int16_t payload_len = total_len - ip_hdr_len - tcp_hdr_len;
+    const u_char* payload = tcp_hdr + tcp_hdr_len;
 
 	printf("src eth : ");
-        print_eth(eth_hdr + 6);
-        printf(" | dst eth : ");
-        print_eth(eth_hdr);
-        printf("\n");
-        printf("src ip : ");
-        print_ip(ip_hdr + 12);
-        printf(" | dst ip : ");
-        print_ip(ip_hdr + 16);
-        printf("\n");
-        printf("src port : %d | dst port : %d\n", ntohs(*(u_int16_t*)(tcp_hdr)), ntohs(*(u_int16_t*)(tcp_hdr + 2)));
-        printf("payload: ");
-        print_payload(payload, payload_len);
+    print_eth(eth_hdr + 6);
+    printf(" | dst eth : ");
+    print_eth(eth_hdr);
+    printf("\n");
+    printf("src ip : ");
+    print_ip(ip_hdr + 12);
+    printf(" | dst ip : ");
+    print_ip(ip_hdr + 16);
+    printf("\n");
+    printf("src port : %d | dst port : %d\n", ntohs(*(u_int16_t*)(tcp_hdr)), ntohs(*(u_int16_t*)(tcp_hdr + 2)));
+    printf("payload: ");
+    print_payload(payload, payload_len);
 	}
 	
 
